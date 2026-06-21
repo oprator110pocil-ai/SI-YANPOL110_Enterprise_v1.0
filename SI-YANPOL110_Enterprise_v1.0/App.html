@@ -1,0 +1,28 @@
+<?!= include('Style'); ?>
+<?!= include('Responsive'); ?>
+<div class="app-layout">
+  <?!= include('Sidebar'); ?>
+  <main class="main">
+    <?!= include('Header'); ?>
+    <section id="page-dashboard" class="page active"><?!= include('Dashboard'); ?></section>
+    <section id="page-input" class="page"><?!= include('Input'); ?></section>
+    <section id="page-monitoring" class="page"><?!= include('Monitoring'); ?></section>
+    <section id="page-delegasi" class="page"><?!= include('Delegasi'); ?></section>
+    <section id="page-report" class="page"><?!= include('Report'); ?></section>
+    <section id="page-setting" class="page"><?!= include('Setting'); ?></section>
+    <?!= include('Footer'); ?>
+  </main>
+</div>
+<?!= include('DashboardJS'); ?>
+<?!= include('InputJS'); ?>
+<script>
+function showPage(page){
+  var target = document.getElementById('page-' + page);
+  if(!target){ alert('Halaman tidak ditemukan: ' + page); return; }
+  document.querySelectorAll('.page').forEach(function(el){ el.classList.remove('active'); });
+  target.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(function(btn){ btn.classList.remove('active'); });
+  var btn = document.querySelector('[data-page="' + page + '"]');
+  if(btn) btn.classList.add('active');
+}
+</script>

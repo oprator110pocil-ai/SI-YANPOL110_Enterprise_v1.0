@@ -1,0 +1,20 @@
+<div class="card">
+  <h2>📝 Input Laporan Masyarakat</h2>
+  <p class="stat-label">Form penerimaan laporan Call Center 110 Polres Metro Bekasi</p>
+  <div class="form-grid">
+    <div><label>Sumber Laporan</label><select id="Sumber" class="form-control"><option value="CC">Call Center 110</option><option value="WA">WhatsApp</option><option value="CLBK">Call Back / CLBK</option><option value="DATANG">Datang Langsung</option><option value="SPKT">SPKT</option><option value="PATROLI">Patroli</option><option value="RADIO">HT / Radio</option></select></div>
+    <div><label>Prioritas</label><select id="Prioritas" class="form-control" onchange="setSLA()"><option value="Tinggi">Tinggi</option><option value="Sedang">Sedang</option><option value="Rendah">Rendah</option></select></div>
+    <div><label>SLA Menit</label><input id="SLA" class="form-control" value="15" readonly></div>
+    <div><label>Kategori</label><input id="Kategori" class="form-control" placeholder="Contoh: Pendampingan Petugas"></div>
+    <div><label>Nama Pelapor</label><input id="Pelapor" class="form-control" placeholder="Nama pelapor"></div>
+    <div><label>Nomor Telepon</label><input id="Telepon" class="form-control" placeholder="08xxxxxxxxxx"></div>
+    <div><label>Wilayah / Polsek</label><input id="Wilayah" class="form-control" placeholder="Contoh: Polsek Tambun Selatan"></div>
+    <div><label>Unit Tujuan</label><input id="Unit" class="form-control" placeholder="Contoh: Samapta / Polsek"></div>
+  </div>
+  <label>Alamat Kejadian</label><input id="Alamat" class="form-control" placeholder="Alamat lengkap kejadian">
+  <label>Kronologi</label><textarea id="Kronologi" class="form-control" rows="5" placeholder="Tuliskan kronologi laporan masyarakat"></textarea>
+  <label>Catatan Operator</label><textarea id="Catatan" class="form-control" rows="3" placeholder="Catatan tambahan bila ada"></textarea>
+  <button class="btn btn-primary" onclick="simpanInputLaporan()">💾 Simpan Laporan</button>
+  <button class="btn" onclick="resetInputLaporan()">Reset</button>
+  <div id="inputResult" style="margin-top:15px;"></div>
+</div>

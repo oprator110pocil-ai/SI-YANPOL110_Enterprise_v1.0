@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    body{margin:0;font-family:Arial;background:#0f172a}
+    .login-wrap{height:100vh;display:flex;align-items:center;justify-content:center}
+    .login-box{width:360px;background:#fff;padding:30px;border-radius:16px;text-align:center;box-shadow:0 12px 35px rgba(0,0,0,.3)}
+    input{width:100%;padding:12px;margin:8px 0;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px}
+    button{width:100%;padding:12px;background:#1e3a8a;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+    #msg{margin-top:12px;color:red;font-size:14px}
+  </style>
+</head>
+<body>
+<div id="loginPage" class="login-wrap">
+  <div class="login-box">
+    <h2>🚔 SI-YANPOL110</h2>
+    <p>Call Center 110 Polres Metro Bekasi</p>
+    <input id="username" placeholder="Username" autocomplete="username">
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+    <button onclick="doLogin()">LOGIN</button>
+    <div id="msg"></div>
+  </div>
+</div>
+<div id="appPage" style="display:none"></div>
+<script>
+let CURRENT_USER = null;
+function doLogin(){
+  document.getElementById('msg').innerText = 'Memproses login...';
+  google.script.run.withSuccessHandler(function(res){
+    if(res.success){
+      CURRENT_USER = res.data;
+      google.script.run.withSuccessHandler(function(html){
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('appPage').style.display = 'block';
+        document.getElementById('appPage').innerHTML = html;
+        document.getElementById('headerUser').innerText = CURRENT_USER.nama;
+        document.getElementById('headerRole').innerText = CURRENT_USER.role;
+        if (typeof initDashboard === 'function') initDashboard();
+      }).loadApp();
+    } else {
+      document.getElementById('msg').innerText = res.message;
+    }
+  }).withFailureHandler(function(err){
+    document.getElementById('msg').innerText = err.message;
+  }).login(document.getElementById('username').value, document.getElementById('password').value);
+}
+function logoutApp(){ location.reload(); }
+</script>
+</body>
+</html>

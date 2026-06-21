@@ -1,0 +1,13 @@
+<script>
+function setSLA(){var p=document.getElementById('Prioritas').value;document.getElementById('SLA').value=(p==='Tinggi'?15:(p==='Sedang'?30:60));}
+function simpanInputLaporan(){
+  var result=document.getElementById('inputResult'); result.innerHTML='Menyimpan laporan...';
+  var data={Sumber:val('Sumber'),Prioritas:val('Prioritas'),SLA:val('SLA'),Kategori:val('Kategori'),Pelapor:val('Pelapor'),Telepon:val('Telepon'),Wilayah:val('Wilayah'),Unit:val('Unit'),Alamat:val('Alamat'),Kronologi:val('Kronologi'),Catatan:val('Catatan'),Operator:CURRENT_USER?CURRENT_USER.username:''};
+  google.script.run.withSuccessHandler(function(res){
+    if(res.success){result.innerHTML='<div class="card" style="border-left:5px solid #16a34a"><b>✅ Laporan berhasil disimpan</b><br>Nomor Tiket: <b>'+res.data.TicketID+'</b></div>'; resetInputLaporan(false); if(typeof initDashboard==='function') initDashboard();}
+    else{result.innerHTML='<b style="color:red">'+res.message+'</b>';}
+  }).withFailureHandler(function(err){result.innerHTML='<b style="color:red">'+err.message+'</b>';}).simpanLaporan(data);
+}
+function val(id){return document.getElementById(id).value;}
+function resetInputLaporan(clearResult){['Kategori','Pelapor','Telepon','Wilayah','Unit','Alamat','Kronologi','Catatan'].forEach(function(id){document.getElementById(id).value='';}); if(clearResult!==false) document.getElementById('inputResult').innerHTML='';}
+</script>

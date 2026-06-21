@@ -1,0 +1,16 @@
+<script>
+function initDashboard(){
+  google.script.run.withSuccessHandler(function(res){
+    if(!res.success) return;
+    var d = res.data;
+    document.getElementById('statTotal').innerText = d.totalToday || 0;
+    document.getElementById('statMenunggu').innerText = d.menunggu || 0;
+    document.getElementById('statDiproses').innerText = d.diproses || 0;
+    document.getElementById('statSelesai').innerText = d.selesai || 0;
+    var html = '<table class="table"><tr><th>Tiket</th><th>Sumber</th><th>Pelapor</th><th>Status</th><th>Unit</th></tr>';
+    (d.latest || []).forEach(function(r){html += '<tr><td>'+ (r.TicketID||'') +'</td><td>'+ (r.Sumber||'') +'</td><td>'+ (r.Pelapor||'') +'</td><td>'+ (r.Status||'') +'</td><td>'+ (r.Unit||r.UnitTujuan||'') +'</td></tr>';});
+    html += '</table>';
+    document.getElementById('latestTable').innerHTML = html;
+  }).refreshDashboard();
+}
+</script>
